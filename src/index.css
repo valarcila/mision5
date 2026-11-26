@@ -1,9 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-    --color-azul-muy-oscuro: #0d1b2a;
-    --color-azul-oscuro: #1b263b;
-    --color-azul-claro: #415a77;
-    --color-azul-muy-claro: #778da9;
-    --color-gris: #e0e1dd;
+  /* colores */
+  --color-azul-muy-oscuro: #0d1b2a;
+  --color-azul-oscuro: #1b263b;
+  --color-azul-claro: #415a77;
+  --color-azul-muy-claro: #778da9;
+  --color-gris: #e0e1dd;
+
+  /* tipografia */
+  --font-sans: "Space Grotesk", sans-serif;
+
+  /* espaciado */
+  --spacing-seccion: 4rem;
+
+  /* breakpoint */
+  --breakpoint-wide: 90rem;
 }
