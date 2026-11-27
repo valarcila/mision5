@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* activar y desactivar modo oscuro, clase dark */
-@custom-variant dark (&:where(.dark, .dark *))
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* colores */
@@ -19,4 +19,12 @@
 
   /* breakpoint */
   --breakpoint-wide: 90rem;
+}
+
+/* intercambiar colores */
+.dark {
+  --color-azul-muy-oscuro: #e0e1dd;
+  --color-azul-oscuro: #778da9;
+  --color-azul-muy-claro: #1b263b;
+  --color-gris: #0d1b2a;
 }

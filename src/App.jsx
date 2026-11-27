@@ -1,14 +1,17 @@
-import Header from "./components/Header"
+import Cuaderno from "./components/Cuaderno";
+import Explorador from "./components/Explorador";
+import Header from "./components/Header";
 
 function App() {
   return (
-    <div>
+    <div className="min-h-screen bg-gris text-azul-muy-oscuro">
       <Header />
-      <main>
-        <h1 className="text-4xl font-bold text-center">airweb</h1>
+      <main id="inicio">
+        <Cuaderno />
+        <Explorador />
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
