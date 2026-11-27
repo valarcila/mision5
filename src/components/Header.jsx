@@ -4,10 +4,10 @@ export default function Header() {
   }
 
   return (
-    <header className="bg-gris text-azul-muy-oscuro">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between p-4">
-        <a href="#inicio" className="text-4xl font-bold">
-          air<span className="text-azul-claro">web</span>
+    <header className="bg-fondo text-texto">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between p-pequeno wide:max-w-7xl">
+        <a href="#inicio" className="text-subtitulo font-bold sm:text-titulo">
+          air<span className="text-secundario">web</span>
         </a>
         <ul className="hidden gap-6 font-medium md:flex">
           <li>
@@ -34,7 +34,7 @@ export default function Header() {
         <button
           type="button"
           onClick={toggleTema}
-          className="cursor-pointer rounded-sm border px-4 py-2 hover:bg-azul-claro hover:text-gris focus-visible:ring-2"
+          className="cursor-pointer rounded-radio border px-pequeno py-2 hover:bg-secundario hover:text-fondo focus-visible:ring-2"
         >
           Cambiar tema
         </button>

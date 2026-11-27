@@ -5,17 +5,24 @@
 
 @theme {
   /* colores */
-  --color-azul-muy-oscuro: #0d1b2a;
-  --color-azul-oscuro: #1b263b;
-  --color-azul-claro: #415a77;
-  --color-azul-muy-claro: #778da9;
-  --color-gris: #e0e1dd;
+  --color-texto: #0d1b2a;
+  --color-primario: #1b263b;
+  --color-secundario: #415a77;
+  --color-terciario: #778da9;
+  --color-fondo: #e0e1dd;
 
   /* tipografia */
   --font-sans: "Space Grotesk", sans-serif;
+  --text-titulo: 2.5rem;
+  --text-subtitulo: 2rem;
 
   /* espaciado */
-  --spacing-seccion: 4rem;
+  --spacing-pequeno: 1rem;
+  --spacing-mediano: 2rem;
+  --spacing-grande: 4rem;
+
+  /* borde */
+  --radius-radio: 0.25rem;
 
   /* breakpoint */
   --breakpoint-wide: 90rem;
@@ -23,8 +30,15 @@
 
 /* intercambiar colores */
 .dark {
-  --color-azul-muy-oscuro: #e0e1dd;
-  --color-azul-oscuro: #778da9;
-  --color-azul-muy-claro: #1b263b;
-  --color-gris: #0d1b2a;
+  --color-texto: #e0e1dd;
+  --color-primario: #778da9;
+  --color-terciario: #1b263b;
+  --color-fondo: #0d1b2a;
+}
+
+@utility etiqueta-seccion {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  /* em, tamano letra elemento */
+  letter-spacing: 0.025em;
 }

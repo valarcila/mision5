@@ -4,7 +4,7 @@ import Header from "./components/Header";
 
 function App() {
   return (
-    <div className="min-h-screen bg-gris text-azul-muy-oscuro">
+    <div className="min-h-screen bg-fondo text-texto">
       <Header />
       <main id="inicio">
         <Cuaderno />
