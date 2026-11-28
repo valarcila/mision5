@@ -2,14 +2,14 @@ import { useState } from "react";
 import Ficha from "./Ficha";
 import { AERONAVES } from "../data/aeronaves";
 
-export default function Explorador() {
+export default function Aeronaves() {
   const aeronaves = Object.keys(AERONAVES);
   const [seleccionada, setSeleccionada] = useState("BXL");
 
   return (
     <section id="aeronaves" className="bg-fondo text-texto">
       <div className="mx-auto max-w-6xl px-pequeno py-grande wide:max-w-7xl">
-        <p className="etiqueta-seccion">02 / Explorador</p>
+        <p className="etiqueta-seccion">02 / Aeronaves</p>
         <h2 className="mt-pequeno text-subtitulo font-bold">
           Seis formas de volar
         </h2>

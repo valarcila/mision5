@@ -1,5 +1,8 @@
+import Aeronaves from "./components/Aeronaves";
 import Cuaderno from "./components/Cuaderno";
-import Explorador from "./components/Explorador";
+import Galeria from "./components/Galeria";
+import Historia from "./components/Historia";
+import Ingenieria from "./components/Ingenieria";
 import Header from "./components/Header";
 
 function App() {
@@ -8,7 +11,10 @@ function App() {
       <Header />
       <main id="inicio">
         <Cuaderno />
-        <Explorador />
+        <Aeronaves />
+        <Ingenieria />
+        <Historia />
+        <Galeria />
       </main>
     </div>
   );

@@ -13,10 +13,10 @@ export default function Ficha({ aeronave }) {
           {aeronave.descripcion}
         </p>
         <div className="mt-mediano grid grid-cols-2 gap-muy-pequeno">
-          <Contenedor titulo="Longitud" value={`${aeronave.longitud} m`} />
-          <Contenedor titulo="Motores" value={aeronave.motores} />
-          <Contenedor titulo="Tipo" value={aeronave.tipo} />
-          <Contenedor titulo="Uso" value={aeronave.uso} />
+          <Contenedor titulo="Longitud" subtitulo={`${aeronave.longitud} m`} />
+          <Contenedor titulo="Motores" subtitulo={aeronave.motores} />
+          <Contenedor titulo="Tipo" subtitulo={aeronave.tipo} />
+          <Contenedor titulo="Uso" subtitulo={aeronave.uso} />
         </div>
       </div>
       <div className="md:col-span-6">
