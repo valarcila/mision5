@@ -9,7 +9,7 @@ export default function Header() {
         <a href="#inicio" className="text-subtitulo font-bold sm:text-titulo">
           air<span className="text-secundario">web</span>
         </a>
-        <ul className="hidden gap-6 font-medium md:flex">
+        <ul className="hidden gap-mediano font-medium md:flex">
           <li>
             <a href="#aeronaves" className="hover:underline">
               Aeronaves
@@ -34,7 +34,7 @@ export default function Header() {
         <button
           type="button"
           onClick={toggleTema}
-          className="cursor-pointer rounded-radio border px-pequeno py-2 hover:bg-secundario hover:text-fondo focus-visible:ring-2"
+          className="cursor-pointer rounded-radio border px-pequeno py-muy-pequeno hover:bg-secundario hover:text-fondo focus-visible:ring-2"
         >
           Cambiar tema
         </button>

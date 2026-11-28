@@ -15,11 +15,15 @@
   --font-sans: "Space Grotesk", sans-serif;
   --text-titulo: 2.5rem;
   --text-subtitulo: 2rem;
+  --text-subsubtitulo: 1.5rem;
+  --text-cuerpo: 1rem;
 
   /* espaciado */
+  --spacing-muy-pequeno: 0.5rem;
   --spacing-pequeno: 1rem;
   --spacing-mediano: 2rem;
   --spacing-grande: 4rem;
+  --spacing-muy-grande: 8rem;
 
   /* borde */
   --radius-radio: 0.25rem;
