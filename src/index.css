@@ -30,12 +30,30 @@
   /* borde */
   --radius-radio: 0.25rem;
 
+  /* sombra */
+  --shadow-suave: 0 5px 5px rgb(0 0 0 / 0.1);
+  --shadow-fuerte: 0 10px 10px rgb(0 0 0 / 0.15);
+
   /* contenedor */
   --container-mediano2: 72rem;
   --container-grande2: 80rem;
 
   /* breakpoint */
   --breakpoint-wide: 90rem;
+
+  /* animacion */
+  --animate-start: start 1s ease-out;
+
+  @keyframes start {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 /* intercambiar colores */
@@ -51,6 +69,11 @@
   text-transform: uppercase;
   /* em, tamano letra elemento */
   letter-spacing: 0.025em;
+}
+
+@utility transicion-suave {
+  transition-property: color, background-color, border-color;
+  transition-duration: 500ms;
 }
 
 html {

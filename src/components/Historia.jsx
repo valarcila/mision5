@@ -14,18 +14,18 @@ export default function Historia() {
           titulo="Los hitos que cambiaron la forma de volar"
           subtitulo="Más de un siglo de innovación, experiencia y desafíos tecnológicos"
         />
-        <div className="mt-grande flex justify-between border-b border-terciario">
+        <div className="mt-grande flex justify-between border-b border-secundario dark:border-primario">
           {HISTORIA.map((hito, index) => (
             <button
               key={hito.ano}
               type="button"
               onClick={() => setActual(index)}
               aria-pressed={actual === index}
-              className={`flex cursor-pointer flex-col items-center gap-muy-pequeno focus-visible:ring-2 ${actual === index ? "font-bold text-primario" : "text-secundario"}`}
+              className={`flex cursor-pointer flex-col items-center gap-muy-pequeno focus-visible:ring-2 ${actual === index ? "font-bold text-primario dark:text-texto" : "text-secundario dark:text-primario"}`}
             >
               {hito.ano}
               <span
-                className={`-mb-muy-pequeno size-4 rounded-full ${actual === index ? "bg-primario" : "bg-terciario dark:bg-texto"}`}
+                className={`-mb-muy-pequeno size-4 rounded-full ${actual === index ? "bg-primario dark:bg-texto" : "bg-secundario dark:bg-primario"}`}
               />
             </button>
           ))}

@@ -4,26 +4,29 @@ export default function Header() {
   const [hamburguesa, setHamburguesa] = useState(false);
 
   const [oscuro, setOscuro] = useState(() => {
-    const tema = localStorage.getItem("tema")
+    const tema = localStorage.getItem("tema");
 
-    if (tema !== null) return tema === "oscuro"
+    if (tema !== null) return tema === "oscuro";
 
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-  })
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", oscuro)
-  }, [oscuro])
+    document.documentElement.classList.toggle("dark", oscuro);
+  }, [oscuro]);
 
   function toggleTema() {
-    setOscuro(!oscuro)
-    localStorage.setItem("tema", !oscuro ? "oscuro" : "claro")
+    setOscuro(!oscuro);
+    localStorage.setItem("tema", !oscuro ? "oscuro" : "claro");
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-fondo text-texto">
+    <header className="sticky top-0 z-50 bg-fondo text-texto shadow-suave">
       <nav className="mx-auto flex max-w-mediano2 flex-wrap items-center justify-between p-pequeno wide:max-w-grande2">
-        <a href="#inicio" className="text-subtitulo font-bold focus-visible:ring-2 sm:text-titulo">
+        <a
+          href="#inicio"
+          className="text-subtitulo font-bold focus-visible:ring-2 sm:text-titulo"
+        >
           air<span className="text-secundario dark:text-primario">web</span>
         </a>
         <ul
@@ -71,7 +74,7 @@ export default function Header() {
           type="button"
           onClick={toggleTema}
           aria-pressed={oscuro}
-          className="cursor-pointer rounded-radio border px-pequeno py-muy-pequeno hover:bg-secundario hover:text-fondo focus-visible:ring-2 dark:hover:bg-primario"
+          className="cursor-pointer rounded-radio border px-pequeno py-muy-pequeno hover:bg-secundario hover:text-fondo focus-visible:ring-2 motion-safe:transicion-suave dark:hover:bg-primario"
         >
           Cambiar tema
         </button>

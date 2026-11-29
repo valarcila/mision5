@@ -18,10 +18,11 @@ export default function Aeronaves() {
         <div className="mt-mediano grid grid-cols-2 gap-pequeno sm:grid-cols-3 md:grid-cols-6">
           {aeronaves.map((aeronave) => (
             <button
+              type="button"
               key={aeronave}
               onClick={() => setSeleccionada(aeronave)}
               aria-pressed={seleccionada === aeronave}
-              className={`cursor-pointer rounded-radio border px-pequeno py-pequeno hover:bg-texto hover:text-fondo focus-visible:ring-2 ${seleccionada === aeronave ? "bg-texto text-fondo" : ""}`}
+              className={`cursor-pointer rounded-radio border px-pequeno py-pequeno hover:bg-texto hover:text-fondo focus-visible:ring-2 motion-safe:transicion-suave ${seleccionada === aeronave ? "bg-texto text-fondo" : ""}`}
             >
               {aeronave}
             </button>
