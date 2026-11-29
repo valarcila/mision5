@@ -1,12 +1,12 @@
-export default function Figura({ aeronave, galeria = false }) {
+export default function Figura({ aeronave }) {
   return (
     <figure>
       <img
         src={aeronave.imagen}
         alt={aeronave.nombre}
-        className={`w-full rounded-radio ${galeria ? "aspect-video object-cover" : ""}`}
+        className="h-auto w-full rounded-radio"
       />
-      <figcaption className="mt-muy-pequeno text-right text-xs">
+      <figcaption className="mt-muy-pequeno text-right text-auxiliar">
         <a href={aeronave.enlace} className="hover:underline">
           &copy; Dmitri Popov, RAW Airplanes
         </a>

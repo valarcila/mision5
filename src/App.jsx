@@ -10,14 +10,14 @@ function App() {
   return (
     <div className="min-h-screen bg-fondo text-texto">
       <Header />
-      <main>
+      <main id="inicio">
         <Cuaderno />
         <Aeronaves />
         <Ingenieria />
         <Historia />
         <Galeria />
-        <Footer />
       </main>
+      <Footer />
     </div>
   );
 }

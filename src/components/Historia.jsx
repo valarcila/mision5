@@ -8,7 +8,7 @@ export default function Historia() {
 
   return (
     <section id="historia" className="bg-fondo text-texto">
-      <div className="mx-auto max-w-6xl px-pequeno py-grande wide:max-w-7xl">
+      <div className="mx-auto max-w-mediano2 px-pequeno py-grande wide:max-w-grande2">
         <Seccion
           etiqueta="04 / Historia"
           titulo="Los hitos que cambiaron la forma de volar"

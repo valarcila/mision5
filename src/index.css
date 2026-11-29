@@ -13,10 +13,12 @@
 
   /* tipografia */
   --font-sans: "Space Grotesk", sans-serif;
+  --text-principal: 3.75rem;
   --text-titulo: 2.5rem;
   --text-subtitulo: 2rem;
   --text-subsubtitulo: 1.5rem;
   --text-cuerpo: 1rem;
+  --text-auxiliar: 0.75rem;
 
   /* espaciado */
   --spacing-muy-pequeno: 0.5rem;
@@ -27,6 +29,10 @@
 
   /* borde */
   --radius-radio: 0.25rem;
+
+  /* contenedor */
+  --container-mediano2: 72rem;
+  --container-grande2: 80rem;
 
   /* breakpoint */
   --breakpoint-wide: 90rem;
@@ -45,4 +51,8 @@
   text-transform: uppercase;
   /* em, tamano letra elemento */
   letter-spacing: 0.025em;
+}
+
+html {
+  scroll-padding-top: var(--spacing-muy-grande);
 }

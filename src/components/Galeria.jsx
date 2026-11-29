@@ -7,7 +7,7 @@ export default function Galeria() {
 
   return (
     <section id="galeria" className="bg-primario text-fondo">
-      <div className="mx-auto max-w-6xl px-pequeno py-grande wide:max-w-7xl">
+      <div className="mx-auto max-w-mediano2 px-pequeno py-grande wide:max-w-grande2">
         <Seccion
           etiqueta="05 / Galería"
           titulo="Otra perspectiva del vuelo"
@@ -23,7 +23,7 @@ export default function Galeria() {
                   : ""
               }
             >
-              <Figura aeronave={AERONAVES[aeronave]} galeria={true} />
+              <Figura aeronave={AERONAVES[aeronave]} />
             </div>
           ))}
         </div>

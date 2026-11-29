@@ -9,7 +9,7 @@ export default function Aeronaves() {
 
   return (
     <section id="aeronaves" className="bg-fondo text-texto">
-      <div className="mx-auto max-w-6xl px-pequeno py-grande wide:max-w-7xl">
+      <div className="mx-auto max-w-mediano2 px-pequeno py-grande wide:max-w-grande2">
         <Seccion
           etiqueta="02 / Aeronaves"
           titulo="Seis formas de volar"

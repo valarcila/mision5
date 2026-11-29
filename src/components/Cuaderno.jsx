@@ -7,7 +7,7 @@ export default function Cuaderno() {
 
   return (
     <section className="bg-primario text-fondo">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-mediano px-pequeno py-grande md:grid-cols-10 wide:max-w-7xl">
+      <div className="mx-auto grid max-w-mediano2 grid-cols-1 items-center gap-mediano px-pequeno py-grande md:grid-cols-10 wide:max-w-grande2">
         <div className="md:col-span-4">
           <Seccion
             etiqueta="01 / Cuaderno de vuelo"

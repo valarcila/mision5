@@ -3,7 +3,7 @@ export default function Seccion({ etiqueta, titulo, subtitulo, uno = false }) {
     <div>
       <p className="etiqueta-seccion">{etiqueta}</p>
       {uno ? (
-        <h1 className="mt-pequeno text-subtitulo font-bold sm:text-titulo lg:text-6xl">
+        <h1 className="mt-pequeno text-subtitulo font-bold sm:text-titulo lg:text-principal">
           {titulo}
         </h1>
       ) : (

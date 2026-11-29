@@ -4,7 +4,7 @@ import Seccion from "./Seccion";
 export default function Ingenieria() {
   return (
     <section id="ingenieria" className="bg-primario text-fondo">
-      <div className="mx-auto max-w-6xl px-pequeno py-grande wide:max-w-7xl">
+      <div className="mx-auto max-w-mediano2 px-pequeno py-grande wide:max-w-grande2">
         <Seccion
           etiqueta="03 / Ingeniería"
           titulo="Diseñado para lo extraordinario"
