@@ -1,17 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Header() {
   const [hamburguesa, setHamburguesa] = useState(false);
 
+  const [oscuro, setOscuro] = useState(() => {
+    const tema = localStorage.getItem("tema")
+
+    if (tema !== null) return tema === "oscuro"
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+  })
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", oscuro)
+  }, [oscuro])
+
   function toggleTema() {
-    document.documentElement.classList.toggle("dark");
+    setOscuro(!oscuro)
+    localStorage.setItem("tema", !oscuro ? "oscuro" : "claro")
   }
 
   return (
     <header className="sticky top-0 z-50 bg-fondo text-texto">
       <nav className="mx-auto flex max-w-mediano2 flex-wrap items-center justify-between p-pequeno wide:max-w-grande2">
-        <a href="#inicio" className="text-subtitulo font-bold sm:text-titulo">
-          air<span className="text-secundario">web</span>
+        <a href="#inicio" className="text-subtitulo font-bold focus-visible:ring-2 sm:text-titulo">
+          air<span className="text-secundario dark:text-primario">web</span>
         </a>
         <ul
           id="menu"
@@ -21,7 +34,7 @@ export default function Header() {
             <a
               href="#aeronaves"
               onClick={() => setHamburguesa(false)}
-              className="hover:underline"
+              className="hover:underline focus-visible:ring-2"
             >
               Aeronaves
             </a>
@@ -30,7 +43,7 @@ export default function Header() {
             <a
               href="#ingenieria"
               onClick={() => setHamburguesa(false)}
-              className="hover:underline"
+              className="hover:underline focus-visible:ring-2"
             >
               Ingeniería
             </a>
@@ -39,7 +52,7 @@ export default function Header() {
             <a
               href="#historia"
               onClick={() => setHamburguesa(false)}
-              className="hover:underline"
+              className="hover:underline focus-visible:ring-2"
             >
               Historia
             </a>
@@ -48,7 +61,7 @@ export default function Header() {
             <a
               href="#galeria"
               onClick={() => setHamburguesa(false)}
-              className="hover:underline"
+              className="hover:underline focus-visible:ring-2"
             >
               Galería
             </a>
@@ -57,17 +70,18 @@ export default function Header() {
         <button
           type="button"
           onClick={toggleTema}
-          className="cursor-pointer rounded-radio border px-pequeno py-muy-pequeno hover:bg-secundario hover:text-fondo focus-visible:ring-2"
+          aria-pressed={oscuro}
+          className="cursor-pointer rounded-radio border px-pequeno py-muy-pequeno hover:bg-secundario hover:text-fondo focus-visible:ring-2 dark:hover:bg-primario"
         >
           Cambiar tema
         </button>
         <button
           type="button"
           onClick={() => setHamburguesa(!hamburguesa)}
-          className="size-11 cursor-pointer text-subtitulo focus-visible:ring-2 md:hidden"
           aria-label="menu"
           aria-expanded={hamburguesa}
           aria-controls="menu"
+          className="size-11 cursor-pointer text-subtitulo focus-visible:ring-2 md:hidden"
         >
           {hamburguesa ? <span>&times;</span> : <span>&#9776;</span>}
         </button>

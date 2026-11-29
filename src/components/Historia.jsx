@@ -25,7 +25,7 @@ export default function Historia() {
             >
               {hito.ano}
               <span
-                className={`-mb-muy-pequeno size-4 rounded-full ${actual === index ? "bg-primario" : "bg-terciario"}`}
+                className={`-mb-muy-pequeno size-4 rounded-full ${actual === index ? "bg-primario" : "bg-terciario dark:bg-texto"}`}
               />
             </button>
           ))}

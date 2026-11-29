@@ -20,6 +20,7 @@ export default function Aeronaves() {
             <button
               key={aeronave}
               onClick={() => setSeleccionada(aeronave)}
+              aria-pressed={seleccionada === aeronave}
               className={`cursor-pointer rounded-radio border px-pequeno py-pequeno hover:bg-texto hover:text-fondo focus-visible:ring-2 ${seleccionada === aeronave ? "bg-texto text-fondo" : ""}`}
             >
               {aeronave}

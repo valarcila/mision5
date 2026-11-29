@@ -7,7 +7,7 @@ export default function Figura({ aeronave }) {
         className="h-auto w-full rounded-radio"
       />
       <figcaption className="mt-muy-pequeno text-right text-auxiliar">
-        <a href={aeronave.enlace} className="hover:underline">
+        <a href={aeronave.enlace} className="hover:underline focus-visible:ring-2">
           &copy; Dmitri Popov, RAW Airplanes
         </a>
       </figcaption>
