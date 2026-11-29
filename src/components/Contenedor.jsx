@@ -1,9 +1,9 @@
 export default function Contenedor({ titulo, subtitulo, numero = false }) {
   return (
     <div className="rounded-radio border bg-primario p-pequeno text-fondo">
-      {numero && <p className="text-titulo font-bold">{numero}</p>}
-      <p className="etiqueta-seccion">{titulo}</p>
-      <p className="text-cuerpo font-bold">{subtitulo}</p>
+      {numero && <p className="text-titulo">{numero}</p>}
+      <p className="etiqueta-seccion font-bold normal-case">{titulo}</p>
+      <p className="text-cuerpo">{subtitulo}</p>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Ficha from "./Ficha";
+import Seccion from "./Seccion";
 import { AERONAVES } from "../data/aeronaves";
 
 export default function Aeronaves() {
@@ -9,13 +10,11 @@ export default function Aeronaves() {
   return (
     <section id="aeronaves" className="bg-fondo text-texto">
       <div className="mx-auto max-w-6xl px-pequeno py-grande wide:max-w-7xl">
-        <p className="etiqueta-seccion">02 / Aeronaves</p>
-        <h2 className="mt-pequeno text-subtitulo font-bold">
-          Seis formas de volar
-        </h2>
-        <p className="mt-pequeno text-cuerpo">
-          Selecciona un modelo para consultar su ficha técnica
-        </p>
+        <Seccion
+          etiqueta="02 / Aeronaves"
+          titulo="Seis formas de volar"
+          subtitulo="Selecciona un modelo para consultar su ficha técnica"
+        />
         <div className="mt-mediano grid grid-cols-2 gap-pequeno sm:grid-cols-3 md:grid-cols-6">
           {aeronaves.map((aeronave) => (
             <button

@@ -1,16 +1,15 @@
 import Contenedor from "./Contenedor";
+import Seccion from "./Seccion";
 
 export default function Ingenieria() {
   return (
     <section id="ingenieria" className="bg-primario text-fondo">
       <div className="mx-auto max-w-6xl px-pequeno py-grande wide:max-w-7xl">
-        <p className="etiqueta-seccion">03 / Ingeniería</p>
-        <h2 className="mt-pequeno text-subtitulo font-bold">
-          Diseñado para lo extraordinario
-        </h2>
-        <p className="mt-pequeno text-cuerpo">
-          Las soluciones de ingeniería que hacen único al Airbus BelugaXL
-        </p>
+        <Seccion
+          etiqueta="03 / Ingeniería"
+          titulo="Diseñado para lo extraordinario"
+          subtitulo="Las soluciones de ingeniería que hacen único al Airbus BelugaXL"
+        />
         <div className="mt-mediano grid grid-cols-1 gap-pequeno md:grid-cols-3">
           <Contenedor
             numero="01"
