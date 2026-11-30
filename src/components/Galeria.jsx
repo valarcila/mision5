@@ -2,13 +2,13 @@ import Figura from "./Figura";
 import Seccion from "./Seccion";
 import { AERONAVES } from "../data/aeronaves";
 
-// el destacado (BXL) va primero en los datos, sin necesidad de order-first
+// BXL primero, no order-first
 const { BXL, ...resto } = AERONAVES;
 const GALERIA = [BXL, ...Object.values(resto)];
 
 export default function Galeria() {
   return (
-    <section id="galeria" className="bg-superficie text-sobre-superficie">
+    <section id="galeria" className="bg-superficie text-sobre-superficie dark:border-y dark:border-sobre-superficie/15">
       <div className="mx-auto max-w-contenido px-pequeno py-grande wide:max-w-contenido-wide">
         <Seccion
           etiqueta="05 / Galería"
@@ -19,9 +19,9 @@ export default function Galeria() {
           {GALERIA.map((aeronave, i) => (
             <div
               key={aeronave.nombre}
-              className={`group revelar ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}
+              className={`emerge ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}
             >
-              <Figura aeronave={aeronave} />
+              <Figura aeronave={aeronave} zoom />
             </div>
           ))}
         </div>

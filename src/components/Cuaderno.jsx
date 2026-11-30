@@ -6,7 +6,7 @@ export default function Cuaderno() {
   const bxl = AERONAVES.BXL;
 
   return (
-    <section className="bg-superficie fondo-plano text-sobre-superficie">
+    <section className="fondo-plano bg-superficie text-sobre-superficie dark:border-y dark:border-sobre-superficie/15">
       <div className="mx-auto grid max-w-contenido grid-cols-1 items-center gap-mediano px-pequeno py-grande motion-safe:animate-start lg:grid-cols-12 wide:max-w-contenido-wide">
         <div className="lg:col-span-5">
           <Seccion

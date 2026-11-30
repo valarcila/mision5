@@ -19,6 +19,12 @@ export default function Ficha({ aeronave }) {
       </div>
       <div className="lg:col-span-7">
         <Figura aeronave={aeronave} />
+        {/* cota plano tecnico*/}
+        <div className="mt-pequeno flex items-center gap-pequeno text-auxiliar text-secundario">
+          <span className="h-px flex-1 bg-secundario" />
+          <span>{aeronave.longitud} m</span>
+          <span className="h-px flex-1 bg-secundario" />
+        </div>
       </div>
     </div>
   );

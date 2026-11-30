@@ -11,7 +11,7 @@ export default function Header() {
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
   });
 
-  // useLayoutEffect, aplicar clase antes del primer pintado, sin parpadeo
+  // useLayoutEffect, aplicar clase antes
   useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", oscuro);
   }, [oscuro]);

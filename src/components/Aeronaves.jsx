@@ -28,7 +28,7 @@ export default function Aeronaves() {
             </button>
           ))}
         </div>
-        {/* key, remontar ficha y relanzar animacion al cambiar */}
+        {/* key, remontar ficha y animacion al cambiar */}
         <Ficha key={seleccionada} aeronave={AERONAVES[seleccionada]} />
       </div>
     </section>

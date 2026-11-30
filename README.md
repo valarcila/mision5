@@ -2,7 +2,7 @@
 
 Programación web I, cliente.
 
-airweb es una landing page sobre la aviación y la ingeniería aeronáutica, centrada en el BelugaXL. Permite consultar las fichas técnicas de seis aeronaves, conocer las características del Airbus BelugaXL y algunos de los acontecimientos más importantes de la historia de la aviación.
+airweb es una landing page sobre la aviación y la ingeniería aeronáutica, centrada en el BelugaXL. Permite consultar las fichas técnicas de seis aeronaves, conocer las características del Airbus BelugaXL y algunos de los hitos más importantes de la historia de la aviación.
 
 ## Cómo probarlo
 
@@ -16,7 +16,7 @@ La app se divide en cinco partes:
 
 3. **Ingeniería**. Explica tres características del BelugaXL: el fuselaje ampliado, la cabina rebajada y la capacidad de carga.
 
-4. **Historia**. Muestra una línea del tiempo interactiva. Al seleccionar un año, aparecen el título y la descripción del acontecimiento correspondiente. 
+4. **Historia**. Muestra una línea del tiempo interactiva. Al seleccionar un año, aparecen el título y la descripción del hito correspondiente. 
 
 5. **Galería**. Muestra las fotografías de las seis aeronaves, destacando la del BelugaXL.
 
@@ -36,11 +36,13 @@ Utilicé claude durante todo el desarrollo.
 
 **Prompt 1. No se aprecia un script anti-flash en index.html: el tema se aplica en useEffect, por lo que puede haber un parpadeo claro antes del oscuro**
 
-Copié una de las correcciones de webi. Claude propuso sustituir `useEffect()` por `useLayoutEffect()`. Este se ejecuta antes de que el navegador muestre los cambios de react, es decir, se aplica la clase `dark` antes de mostrar los componentes.
+Copié una de las correcciones de webi. Claude propuso sustituir `useEffect()` por `useLayoutEffect()`. Este se ejecuta antes de que el navegador muestre los cambios de react, es decir, se aplica la clase `dark` antes de mostrar los componentes. 
+
+En la corrección siguiente se indicó "Añade un script anti-flash inline en index.html que aplique la clase `dark` antes de que React monte", por lo que agregué el script.
 
 **Prompt 2. Cómo hacer una línea del tiempo interactiva?**
 
-Claude propuso utilizar `useState()` para guardar el index del acontecimiento y `map()` para generar un botón para cada año. Al seleccionar un año, se actualiza el state y se muestran el título y la descripción.
+Claude propuso utilizar `useState()` para guardar el index del hito y `map()` para generar un botón para cada año. Al seleccionar un año, se actualiza el state y se muestran el título y la descripción.
 
 ## Autopsia
 
