@@ -3,7 +3,10 @@ import Seccion from "./Seccion";
 
 export default function Ingenieria() {
   return (
-    <section id="ingenieria" className="bg-superficie text-sobre-superficie dark:border-y dark:border-sobre-superficie/15">
+    <section
+      id="ingenieria"
+      className="bg-superficie text-sobre-superficie dark:border-y dark:border-sobre-superficie/15"
+    >
       <div className="mx-auto max-w-contenido px-pequeno py-grande wide:max-w-contenido-wide">
         <Seccion
           etiqueta="03 / Ingeniería"

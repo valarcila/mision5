@@ -8,7 +8,10 @@ const GALERIA = [BXL, ...Object.values(resto)];
 
 export default function Galeria() {
   return (
-    <section id="galeria" className="bg-superficie text-sobre-superficie dark:border-y dark:border-sobre-superficie/15">
+    <section
+      id="galeria"
+      className="bg-superficie text-sobre-superficie dark:border-y dark:border-sobre-superficie/15"
+    >
       <div className="mx-auto max-w-contenido px-pequeno py-grande wide:max-w-contenido-wide">
         <Seccion
           etiqueta="05 / Galería"
