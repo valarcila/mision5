@@ -2,28 +2,26 @@ import Figura from "./Figura";
 import Seccion from "./Seccion";
 import { AERONAVES } from "../data/aeronaves";
 
-export default function Galeria() {
-  const aeronaves = Object.keys(AERONAVES);
+// el destacado (BXL) va primero en los datos, sin necesidad de order-first
+const { BXL, ...resto } = AERONAVES;
+const GALERIA = [BXL, ...Object.values(resto)];
 
+export default function Galeria() {
   return (
-    <section id="galeria" className="bg-primario text-fondo">
-      <div className="mx-auto max-w-mediano2 px-pequeno py-grande wide:max-w-grande2">
+    <section id="galeria" className="bg-superficie text-sobre-superficie">
+      <div className="mx-auto max-w-contenido px-pequeno py-grande wide:max-w-contenido-wide">
         <Seccion
           etiqueta="05 / Galería"
           titulo="Otra perspectiva del vuelo"
           subtitulo="Una mirada a la diversidad de la ingeniería aeronáutica"
         />
         <div className="mt-mediano grid grid-cols-1 gap-pequeno sm:grid-cols-2 md:grid-cols-3">
-          {aeronaves.map((aeronave) => (
+          {GALERIA.map((aeronave, i) => (
             <div
-              key={aeronave}
-              className={
-                aeronave === "BXL"
-                  ? "order-first md:col-span-2 md:row-span-2"
-                  : ""
-              }
+              key={aeronave.nombre}
+              className={`group revelar ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}
             >
-              <Figura aeronave={AERONAVES[aeronave]} />
+              <Figura aeronave={aeronave} />
             </div>
           ))}
         </div>

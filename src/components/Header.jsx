@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 
 export default function Header() {
   const [hamburguesa, setHamburguesa] = useState(false);
@@ -11,7 +11,8 @@ export default function Header() {
     return window.matchMedia("(prefers-color-scheme: dark)").matches;
   });
 
-  useEffect(() => {
+  // useLayoutEffect, aplicar clase antes del primer pintado, sin parpadeo
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", oscuro);
   }, [oscuro]);
 
@@ -22,72 +23,54 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-fondo text-texto shadow-suave">
-      <nav className="mx-auto flex max-w-mediano2 flex-wrap items-center justify-between p-pequeno wide:max-w-grande2">
+      <nav className="mx-auto flex max-w-contenido flex-wrap items-center justify-between p-pequeno wide:max-w-contenido-wide">
         <a
           href="#inicio"
           className="text-subtitulo font-bold focus-visible:ring-2 sm:text-titulo"
         >
-          air<span className="text-secundario dark:text-primario">web</span>
+          air<span className="text-secundario">web</span>
         </a>
         <ul
           id="menu"
-          className={`order-last w-full flex-col gap-pequeno pt-pequeno font-medium md:order-none md:flex md:w-auto md:flex-row md:gap-mediano md:pt-0 ${hamburguesa ? "flex" : "hidden"}`}
+          className={`order-last w-full flex-col gap-pequeno pt-pequeno font-medium lg:order-none lg:flex lg:w-auto lg:flex-row lg:gap-mediano lg:pt-0 ${hamburguesa ? "flex" : "hidden"}`}
         >
-          <li>
-            <a
-              href="#aeronaves"
-              onClick={() => setHamburguesa(false)}
-              className="hover:underline focus-visible:ring-2"
-            >
-              Aeronaves
-            </a>
-          </li>
-          <li>
-            <a
-              href="#ingenieria"
-              onClick={() => setHamburguesa(false)}
-              className="hover:underline focus-visible:ring-2"
-            >
-              Ingeniería
-            </a>
-          </li>
-          <li>
-            <a
-              href="#historia"
-              onClick={() => setHamburguesa(false)}
-              className="hover:underline focus-visible:ring-2"
-            >
-              Historia
-            </a>
-          </li>
-          <li>
-            <a
-              href="#galeria"
-              onClick={() => setHamburguesa(false)}
-              className="hover:underline focus-visible:ring-2"
-            >
-              Galería
-            </a>
-          </li>
+          {[
+            ["#aeronaves", "Aeronaves"],
+            ["#ingenieria", "Ingeniería"],
+            ["#historia", "Historia"],
+            ["#galeria", "Galería"],
+          ].map(([href, texto]) => (
+            <li key={href}>
+              <a
+                href={href}
+                onClick={() => setHamburguesa(false)}
+                className="hover:underline focus-visible:ring-2"
+              >
+                {texto}
+              </a>
+            </li>
+          ))}
         </ul>
-        <button
-          type="button"
-          onClick={toggleTema}
-          aria-pressed={oscuro}
-          className="cursor-pointer rounded-radio border px-pequeno py-muy-pequeno hover:bg-secundario hover:text-fondo focus-visible:ring-2 motion-safe:transicion-suave dark:hover:bg-primario"
-        >
-          Cambiar tema
-        </button>
-        <button
-          type="button"
-          onClick={() => setHamburguesa(!hamburguesa)}
-          aria-label="menu"
-          aria-expanded={hamburguesa}
-          aria-controls="menu"
-          className="size-11 cursor-pointer text-subtitulo focus-visible:ring-2 md:hidden"
-        >
-          {hamburguesa ? <span>&times;</span> : <span>&#9776;</span>}
-        </button>
+        <div className="flex items-center gap-pequeno">
+          <button
+            type="button"
+            onClick={toggleTema}
+            aria-pressed={oscuro}
+            className="min-h-11 cursor-pointer rounded-radio border px-pequeno hover:bg-secundario hover:text-fondo focus-visible:ring-2 motion-safe:transicion-suave"
+          >
+            Cambiar tema
+          </button>
+          <button
+            type="button"
+            onClick={() => setHamburguesa(!hamburguesa)}
+            aria-label="menu"
+            aria-expanded={hamburguesa}
+            aria-controls="menu"
+            className="size-11 cursor-pointer text-subtitulo focus-visible:ring-2 lg:hidden"
+          >
+            {hamburguesa ? <span>&times;</span> : <span>&#9776;</span>}
+          </button>
+        </div>
       </nav>
     </header>
   );

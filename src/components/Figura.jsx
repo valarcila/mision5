@@ -4,7 +4,7 @@ export default function Figura({ aeronave }) {
       <img
         src={aeronave.imagen}
         alt={aeronave.nombre}
-        className="h-auto w-full rounded-radio shadow-fuerte"
+        className="h-auto w-full rounded-radio shadow-fuerte group-hover:scale-[1.02] motion-safe:transition-transform"
       />
       <figcaption className="mt-muy-pequeno text-right text-auxiliar">
         <a

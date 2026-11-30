@@ -3,8 +3,8 @@ import Seccion from "./Seccion";
 
 export default function Ingenieria() {
   return (
-    <section id="ingenieria" className="bg-primario text-fondo">
-      <div className="mx-auto max-w-mediano2 px-pequeno py-grande wide:max-w-grande2">
+    <section id="ingenieria" className="bg-superficie text-sobre-superficie">
+      <div className="mx-auto max-w-contenido px-pequeno py-grande wide:max-w-contenido-wide">
         <Seccion
           etiqueta="03 / Ingeniería"
           titulo="Diseñado para lo extraordinario"
@@ -12,16 +12,19 @@ export default function Ingenieria() {
         />
         <div className="mt-mediano grid grid-cols-1 gap-pequeno md:grid-cols-3">
           <Contenedor
+            className="revelar"
             numero="01"
             titulo="Fuselaje ampliado"
             subtitulo="Su estructura permite transportar componentes aeronáuticos de grandes dimensiones"
           />
           <Contenedor
+            className="revelar"
             numero="02"
             titulo="Cabina rebajada"
             subtitulo="Facilita el acceso frontal a la zona de carga"
           />
           <Contenedor
+            className="revelar"
             numero="03"
             titulo="Capacidad de carga"
             subtitulo="Permite transportar simultáneamente dos alas del Airbus A350"

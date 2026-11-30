@@ -8,35 +8,38 @@ export default function Historia() {
 
   return (
     <section id="historia" className="bg-fondo text-texto">
-      <div className="mx-auto max-w-mediano2 px-pequeno py-grande wide:max-w-grande2">
+      <div className="mx-auto max-w-contenido px-pequeno py-grande wide:max-w-contenido-wide">
         <Seccion
           etiqueta="04 / Historia"
           titulo="Los hitos que cambiaron la forma de volar"
           subtitulo="Más de un siglo de innovación, experiencia y desafíos tecnológicos"
         />
-        <div className="mt-grande flex justify-between border-b border-secundario dark:border-primario">
-          {HISTORIA.map((hito, index) => (
-            <button
-              key={hito.ano}
-              type="button"
-              onClick={() => setActual(index)}
-              aria-pressed={actual === index}
-              className={`flex cursor-pointer flex-col items-center gap-muy-pequeno focus-visible:ring-2 ${actual === index ? "font-bold text-primario dark:text-texto" : "text-secundario dark:text-primario"}`}
-            >
-              {hito.ano}
-              <span
-                className={`-mb-muy-pequeno size-4 rounded-full ${actual === index ? "bg-primario dark:bg-texto" : "bg-secundario dark:bg-primario"}`}
-              />
-            </button>
+        {/* 6 columnas, cabe a 360px sin desbordar */}
+        <ol className="mt-grande grid grid-cols-6 border-b border-secundario">
+          {HISTORIA.map((h, index) => (
+            <li key={h.ano}>
+              <button
+                type="button"
+                onClick={() => setActual(index)}
+                aria-pressed={actual === index}
+                className={`relative flex min-h-11 w-full cursor-pointer flex-col items-center pb-pequeno text-auxiliar focus-visible:ring-2 sm:text-cuerpo ${actual === index ? "font-bold text-texto" : "text-secundario"}`}
+              >
+                {h.ano}
+                <span
+                  className={`absolute bottom-0 left-1/2 size-4 -translate-x-1/2 translate-y-1/2 rounded-full motion-safe:transicion-suave ${actual === index ? "scale-125 bg-acento" : "bg-secundario"}`}
+                />
+              </button>
+            </li>
           ))}
-        </div>
-        <div className="mt-grande grid grid-cols-1 items-center gap-mediano md:grid-cols-10">
-          <h3 className="text-subsubtitulo font-bold md:col-span-4">
+        </ol>
+        <div
+          key={actual}
+          className="mt-grande grid grid-cols-1 items-center gap-mediano motion-safe:animate-start lg:grid-cols-12"
+        >
+          <h3 className="text-subsubtitulo font-bold lg:col-span-5">
             {hito.titulo}
           </h3>
-          <p className="text-cuerpo leading-relaxed md:col-span-6">
-            {hito.descripcion}
-          </p>
+          <p className="text-cuerpo lg:col-span-7">{hito.descripcion}</p>
         </div>
       </div>
     </section>
